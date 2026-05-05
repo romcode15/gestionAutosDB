@@ -5,12 +5,25 @@ from sqlalchemy.exc import IntegrityError
 from database import SessionLocal, engine
 import models, schemas
 
+import os
+
 app = FastAPI(title="Gestión de Automóviles")
 
-# CORS – permite que el frontend Vue (puerto 5173) consuma la API
+# CORS — acepta el frontend en dev (5173) y en producción Docker (80)
+_origins_env = os.getenv("CORS_ORIGINS", "")
+_extra = [o.strip() for o in _origins_env.split(",") if o.strip()]
+_origins = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost",
+    "http://localhost:80",
+    "http://127.0.0.1",
+    "http://127.0.0.1:80",
+] + _extra
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origins=_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

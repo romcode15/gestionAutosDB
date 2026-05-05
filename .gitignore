@@ -1,0 +1,19 @@
+# Variables de entorno — NUNCA subir al repo
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+backend/venv/
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
