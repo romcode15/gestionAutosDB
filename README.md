@@ -129,14 +129,20 @@ docker compose up
 **¿Se pierden los datos al apagar?**
 No. Los datos de la base de datos se guardan en un volumen de Docker y persisten entre reinicios. Solo se borran si ejecutas `docker compose down -v`.
 
-**Me aparece un error que dice "port is already in use"**
-Significa que el puerto 80 o 3306 está siendo usado por otro programa. Cierra otros servidores web o bases de datos que tengas corriendo, o reinicia Docker Desktop.
+**Me aparece un error que dice "port is already in use" en el puerto 3306**
+Significa que tienes MySQL Server instalado localmente (por ejemplo con MySQL Workbench). No hay problema — el contenedor de Docker usa el puerto **3307** externamente para evitar ese conflicto. La aplicación funciona igual.
+
+**Me aparece un error que dice "port is already in use" en el puerto 80**
+Significa que tienes otro servidor web corriendo (IIS, Apache, otro Nginx). Ciérralo antes de levantar la aplicación.
 
 **La terminal se quedó "colgada" mostrando logs**
 Es normal, significa que la aplicación está corriendo. No cierres esa terminal mientras quieras usar la app.
 
 **¿Necesito internet para usarla después de la primera vez?**
 No. Una vez construida, la aplicación corre completamente sin internet.
+
+**¿Los datos ya vienen cargados?**
+Sí. El repositorio incluye un archivo `database/init.sql` con todos los datos. Docker lo importa automáticamente la primera vez que arranca.
 
 ---
 

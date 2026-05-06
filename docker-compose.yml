@@ -9,15 +9,18 @@ services:
       MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
       MYSQL_DATABASE: ${DB_NAME}
     ports:
-      - "3306:3306"
+      # Puerto externo 3307 para no chocar con el MySQL local (3306)
+      - "3307:3306"
     volumes:
       - mysql_data:/var/lib/mysql
+      # Este archivo se ejecuta automáticamente la primera vez que el contenedor arranca
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_PASSWORD}"]
       interval: 10s
       timeout: 5s
       retries: 10
-      start_period: 30s
+      start_period: 40s
 
   # ── Backend FastAPI ──────────────────────────────────────────────────────────
   backend:

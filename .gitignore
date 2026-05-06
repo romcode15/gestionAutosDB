@@ -1,6 +1,8 @@
 # Variables de entorno — NUNCA subir al repo
 .env
 
+# El dump SQL sí debe subirse al repo (database/init.sql NO está ignorado)
+
 # Python
 __pycache__/
 *.pyc
